@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adres Defteri / Address Book</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sol Taraf - Formlar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>📇 Adres Defteri</h1>
+                <p>Address Book</p>
+            </div>
+
+            <!-- Kişi Ekleme Formu -->
+            <section class="form-section">
+                <h2>Yeni Kişi Ekle</h2>
+                <h3>Add Contact</h3>
+                <form id="addContactForm">
+                    <div class="form-group">
+                        <label for="name">İsim / First Name *</label>
+                        <input type="text" id="name" placeholder="Ahmet" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="surname">Soyad / Surname *</label>
+                        <input type="text" id="surname" placeholder="Yılmaz" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefon / Phone</label>
+                        <input type="tel" id="phone" placeholder="555-1234">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="ahmet@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Adres / Address</label>
+                        <input type="text" id="address" placeholder="İstanbul">
+                    </div>
+                    <button type="submit" class="btn btn-primary">✓ Ekle / Add</button>
+                </form>
+            </section>
+
+            <!-- Arama Formu -->
+            <section class="form-section">
+                <h2>Ara / Search</h2>
+                
+                <div class="search-group">
+                    <label for="searchName">İsimle Ara / By Name</label>
+                    <div class="search-input-group">
+                        <input type="text" id="searchName" placeholder="İsim ara...">
+                        <button onclick="searchByName()" class="btn btn-search">🔍</button>
+                    </div>
+                </div>
+
+                <div class="search-group">
+                    <label for="searchSurname">Soyadla Ara / By Surname</label>
+                    <div class="search-input-group">
+                        <input type="text" id="searchSurname" placeholder="Soyad ara...">
+                        <button onclick="searchBySurname()" class="btn btn-search">🔍</button>
+                    </div>
+                </div>
+
+                <div class="search-group">
+                    <label for="searchPartial">Kısmen Ara / Partial Search</label>
+                    <div class="search-input-group">
+                        <input type="text" id="searchPartial" placeholder="Herhangi bir alan ara...">
+                        <button onclick="searchPartial()" class="btn btn-search">🔍</button>
+                    </div>
+                </div>
+
+                <button onclick="showAll()" class="btn btn-secondary">📋 Tümünü Göster / Show All</button>
+            </section>
+
+            <!-- İstatistikler -->
+            <section class="stats-section">
+                <h3>📊 İstatistikler</h3>
+                <div class="stat-item">
+                    <span>Toplam Kişi:</span>
+                    <strong id="totalContacts">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Benzersiz İsimler:</span>
+                    <strong id="uniqueNames">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Benzersiz Soyadlar:</span>
+                    <strong id="uniqueSurnames">0</strong>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Sağ Taraf - Sonuçlar -->
+        <main class="content">
+            <div class="content-header">
+                <h2 id="contentTitle">Tüm Kişiler / All Contacts</h2>
+                <span id="resultCount" class="result-count">0 sonuç / results</span>
+            </div>
+
+            <div id="contactsList" class="contacts-list">
+                <p class="empty-state">Kişi ekleyin ve arama yapın / Add contacts and search</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

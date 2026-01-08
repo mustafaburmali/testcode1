@@ -1,0 +1,13 @@
+{
+  "name": "address-book",
+  "version": "1.0.0",
+  "description": "Address book with name and surname indexing",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test.js"
+  },
+  "keywords": ["address-book", "index", "search"],
+  "author": "",
+  "license": "ISC"
+}
