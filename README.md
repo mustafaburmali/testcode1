@@ -1,4 +1,4 @@
-# Adres Defteri / Address Book
+# YArdım Masası/ Help Desk
 
 Node.js ile yazılmış, isim ve soyad indeksleri ile arama yapabilen adres defteri uygulaması.
 
